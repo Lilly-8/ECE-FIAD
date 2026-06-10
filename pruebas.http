@@ -1,0 +1,63 @@
+@baseUrl = http://localhost:5298/api
+@pacienteId = 1
+@citaId = 1
+@doctorId = 1
+
+### Obtener pacientes activos
+GET {{baseUrl}}/Pacientes
+Accept: application/json
+
+### Obtener doctores
+GET {{baseUrl}}/Doctores
+Accept: application/json
+
+### Obtener citas
+GET {{baseUrl}}/Citas
+Accept: application/json
+
+### Crear cita
+POST {{baseUrl}}/Citas
+Content-Type: application/json
+
+{
+  "idPaciente": {{pacienteId}},
+  "idDoctor": {{doctorId}},
+  "fechaHora": "2026-06-10T10:30:00",
+  "motivo": "Control general y seguimiento",
+  "estado": 1
+}
+
+### Actualizar cita
+PUT {{baseUrl}}/Citas/{{citaId}}
+Content-Type: application/json
+
+{
+  "id": {{citaId}},
+  "idPaciente": {{pacienteId}},
+  "idDoctor": {{doctorId}},
+  "fechaHora": "2026-06-10T11:00:00",
+  "motivo": "Control general actualizado",
+  "estado": 2,
+  "activo": true
+}
+
+### Cancelar cita
+DELETE {{baseUrl}}/Citas/{{citaId}}
+
+### Obtener historia clinica por paciente
+GET {{baseUrl}}/HistoriasClinicas/paciente/{{pacienteId}}
+Accept: application/json
+
+### Crear evolucion
+POST {{baseUrl}}/Evoluciones
+Content-Type: application/json
+
+{
+  "idHistoriaClinica": 1,
+  "idDoctor": {{doctorId}},
+  "fecha": "2026-06-09T10:30:00",
+  "diagnostico": "Paciente estable, sin signos de alarma.",
+  "tratamiento": "Continuar con reposo e hidratacion.",
+  "notas": "Revisar en control de seguimiento.",
+  "activo": true
+}
